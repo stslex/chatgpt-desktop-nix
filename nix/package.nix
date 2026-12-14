@@ -74,6 +74,7 @@
 , gnutar
 , gzip
 , procps
+, tectonic
 , xz
 , which
 , xdg-utils
@@ -131,7 +132,7 @@ let
   # Tools appended to the user's PATH. This is deliberately small: the app runs
   # inside the user's own shell environment and must keep seeing their git,
   # their nix and their toolchains.
-  packageBins = lib.makeBinPath [
+  packageBins = lib.makeBinPath ([
     bash coreutils findutils gawk gnugrep gnused gnutar gzip
     git procps which xdg-utils util-linux bubblewrap
 
@@ -145,7 +146,7 @@ let
     # `libglib2.0-bin | kde-cli-tools | ... | trash-cli | gvfs-bin` -- that
     # alternation is exactly this dependency. glib.bin provides gio.
     glib.bin
-  ];
+  ] ++ lib.optional (debArch == "amd64") tectonic);
 
   # A `bwrap` that bridges downloaded generic binaries into the sandbox on
   # NixOS. See nix/bwrap-shim.c for why it injects only NIX_LD variables and
@@ -351,7 +352,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     # patchelf: the one this build used, so checks inspect it with the same.
-    inherit bwrapShim bwrapShimTest patchelf sources toolsDir;
+    inherit bwrapShim bwrapShimTest packageBins patchelf sources toolsDir;
     updateScript = "${toolsDir}/update.py";
   };
 
