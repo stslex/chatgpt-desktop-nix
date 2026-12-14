@@ -78,7 +78,6 @@ in
     cp -r ${../tools} tools
     cp -r ${../tests} tests
     cp -r ${../trust} trust
-    cp -r ${../elf-baseline} elf-baseline
     cp -r ${../.github} .github
     cp ${../sources.json} sources.json
     chmod -R u+w .
@@ -596,7 +595,8 @@ in
     echo "ripgrep"
     ${app}/resources/rg --version | head -1
 
-    echo "bundled node"
+    echo "bundled Node executables"
+    ${app}/resources/node --version
     ${app}/resources/cua_node/bin/node --version
 
     echo "bundled codex"
@@ -609,8 +609,14 @@ in
       *) echo "codex --version produced unexpected output" >&2; exit 1 ;;
     esac
 
-    echo "tectonic (static)"
-    ${app}/resources/tectonic/tectonic --version
+    echo "Tectonic"
+    ${if system == "aarch64-linux" then ''
+      ${app}/resources/tectonic/tectonic --version
+    '' else ''
+      export PATH=${chatgpt.packageBins}
+      tectonic --version
+      ${pkgs.python3}/bin/python3 ${app}/resources/tectonic/compiler/detect_tectonic.py --json
+    ''}
   '';
 
   node-glibc-detection = check "node-glibc-detection" [ pkgs.python3 ] ''

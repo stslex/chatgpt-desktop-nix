@@ -16,8 +16,6 @@ from __future__ import annotations
 
 import os
 import copy
-import json
-from pathlib import Path
 import struct
 import tempfile
 import unittest
@@ -279,20 +277,36 @@ class TestInventoryDrift(unittest.TestCase):
 
 class TestLibraryPatchRenames(unittest.TestCase):
     def fixture(self, system="x86_64-linux"):
-        baseline = json.loads((Path(__file__).resolve().parents[1]
-                               / "elf-baseline" / f"{system}.json").read_text())
-        current = copy.deepcopy(baseline)
-        for entry in current["entries"]:
-            if "/@img/" in entry["path"]:
-                entry["path"] = entry["path"].replace(
-                    "8.18.6", "8.18.7").replace("0.35.4", "0.35.5")
-                entry["needed"] = [name.replace("8.18.6", "8.18.7")
-                                   for name in entry["needed"]]
-                if entry["runpath"]:
-                    entry["runpath"] = entry["runpath"].replace(
-                        "1.3.3", "1.3.4").replace("3b9999d71f", "28ab0da74d").replace(
-                        "bf2433b8d9", "012345abcd")
-        return baseline, current
+        # Keep a concrete rename on both sides even after the shipped baseline
+        # has moved past these versions.
+        arch = {"x86_64-linux": "x64", "aarch64-linux": "arm64"}[system]
+        root = "usr/lib/chatgpt/resources/cua_node/lib/node_modules/@img"
+        provider = f"sharp-libvips-linux-{arch}"
+        addon = f"sharp-linux-{arch}"
+
+        def inventory(sharp_version, vips_version, package_version, cache_id):
+            soname = f"libvips-cpp.so.{vips_version}"
+            library = {
+                "kind": "host-glibc-library", "action": "patch-runpath",
+                "etype": "DYN", "machine": system.removesuffix("-linux"),
+                "interp": None, "segments": ["DYNAMIC", "LOAD"],
+            }
+            return {"entries": [
+                {**library, "path": f"{root}/{provider}/lib/{soname}",
+                 "needed": ["libc.so.6"], "runpath": None},
+                {**library, "path": f"{root}/{addon}/lib/{addon}-{sharp_version}.node",
+                 "needed": [soname, "libc.so.6"], "runpath": ":".join([
+                     f"$ORIGIN/../../{provider}/lib",
+                     f"$ORIGIN/../../../{provider}/{package_version}/lib",
+                     f"$ORIGIN/../../node_modules/@img/{provider}/lib",
+                     f"$ORIGIN/../../../node_modules/@img/{provider}/lib",
+                     f"$ORIGIN/../../../../../@img-{provider}-npm-{package_version}-"
+                     f"{cache_id}/node_modules/@img/{provider}/lib",
+                 ])},
+            ]}
+
+        return (inventory("0.35.4", "8.18.6", "1.3.3", "3b9999d71f"),
+                inventory("0.35.5", "8.18.7", "1.3.4", "28ab0da74d"))
 
     def sharp(self, inventory):
         return next(e for e in inventory["entries"]

@@ -1,9 +1,7 @@
 {
  "counts": {
-  "android-prebuild": 2,
-  "foreign-architecture": 10,
   "host-glibc-library": 19,
-  "host-glibc-program": 8,
+  "host-glibc-program": 9,
   "optional-qt-shim": 2,
   "static": 4
  },
@@ -295,31 +293,6 @@
    ]
   },
   {
-   "action": "leave-alone",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "foreign-architecture",
-   "machine": "arm",
-   "needed": [
-    "libusb-1.0.so.0",
-    "libstdc++.so.6",
-    "libm.so.6",
-    "libgcc_s.so.1",
-    "libpthread.so.0",
-    "libc.so.6"
-   ],
-   "path": "usr/lib/chatgpt/resources/app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/node-hid/prebuilds/HID-linux-arm/node-napi-v4.node",
-   "runpath": null,
-   "segments": [
-    "0x70000001",
-    "DYNAMIC",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE"
-   ]
-  },
-  {
    "action": "patch-runpath",
    "etype": "DYN",
    "interp": null,
@@ -338,81 +311,6 @@
    "segments": [
     "DYNAMIC",
     "GNU_EH_FRAME",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE"
-   ]
-  },
-  {
-   "action": "leave-alone",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "foreign-architecture",
-   "machine": "x86_64",
-   "needed": [
-    "libusb-1.0.so.0",
-    "libstdc++.so.6",
-    "libgcc_s.so.1",
-    "libc.musl-x86_64.so.1"
-   ],
-   "path": "usr/lib/chatgpt/resources/app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/node-hid/prebuilds/HID-linux-x64-musl/node-napi-v4.node",
-   "runpath": null,
-   "segments": [
-    "DYNAMIC",
-    "GNU_EH_FRAME",
-    "GNU_PROPERTY",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE"
-   ]
-  },
-  {
-   "action": "leave-alone",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "foreign-architecture",
-   "machine": "x86_64",
-   "needed": [
-    "libusb-1.0.so.0",
-    "libstdc++.so.6",
-    "libm.so.6",
-    "libgcc_s.so.1",
-    "libpthread.so.0",
-    "libc.so.6"
-   ],
-   "path": "usr/lib/chatgpt/resources/app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/node-hid/prebuilds/HID-linux-x64/node-napi-v4.node",
-   "runpath": null,
-   "segments": [
-    "DYNAMIC",
-    "GNU_EH_FRAME",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE"
-   ]
-  },
-  {
-   "action": "leave-alone",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "foreign-architecture",
-   "machine": "arm",
-   "needed": [
-    "libudev.so.1",
-    "libusb-1.0.so.0",
-    "libstdc++.so.6",
-    "libm.so.6",
-    "libgcc_s.so.1",
-    "libpthread.so.0",
-    "libc.so.6"
-   ],
-   "path": "usr/lib/chatgpt/resources/app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/node-hid/prebuilds/HID_hidraw-linux-arm/node-napi-v4.node",
-   "runpath": null,
-   "segments": [
-    "0x70000001",
-    "DYNAMIC",
     "GNU_RELRO",
     "GNU_STACK",
     "LOAD",
@@ -446,152 +344,6 @@
    ]
   },
   {
-   "action": "leave-alone",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "foreign-architecture",
-   "machine": "x86_64",
-   "needed": [
-    "libudev.so.1",
-    "libstdc++.so.6",
-    "libgcc_s.so.1",
-    "libc.musl-x86_64.so.1"
-   ],
-   "path": "usr/lib/chatgpt/resources/app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/node-hid/prebuilds/HID_hidraw-linux-x64-musl/node-napi-v4.node",
-   "runpath": null,
-   "segments": [
-    "DYNAMIC",
-    "GNU_EH_FRAME",
-    "GNU_PROPERTY",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE"
-   ]
-  },
-  {
-   "action": "leave-alone",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "foreign-architecture",
-   "machine": "x86_64",
-   "needed": [
-    "libudev.so.1",
-    "libusb-1.0.so.0",
-    "libstdc++.so.6",
-    "libm.so.6",
-    "libgcc_s.so.1",
-    "libpthread.so.0",
-    "libc.so.6"
-   ],
-   "path": "usr/lib/chatgpt/resources/app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/node-hid/prebuilds/HID_hidraw-linux-x64/node-napi-v4.node",
-   "runpath": null,
-   "segments": [
-    "DYNAMIC",
-    "GNU_EH_FRAME",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE"
-   ]
-  },
-  {
-   "action": "leave-alone",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "android-prebuild",
-   "machine": "arm",
-   "needed": [
-    "liblog.so",
-    "libc++_shared.so",
-    "libm.so",
-    "libdl.so",
-    "libc.so"
-   ],
-   "path": "usr/lib/chatgpt/resources/app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/prebuilds/android-arm/node.napi.armv7.node",
-   "runpath": null,
-   "segments": [
-    "0x70000001",
-    "DYNAMIC",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE",
-    "PHDR"
-   ]
-  },
-  {
-   "action": "leave-alone",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "android-prebuild",
-   "machine": "aarch64",
-   "needed": [
-    "liblog.so",
-    "libc++_shared.so",
-    "libm.so",
-    "libdl.so",
-    "libc.so"
-   ],
-   "path": "usr/lib/chatgpt/resources/app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/prebuilds/android-arm64/node.napi.armv8.node",
-   "runpath": null,
-   "segments": [
-    "DYNAMIC",
-    "GNU_EH_FRAME",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE",
-    "PHDR"
-   ]
-  },
-  {
-   "action": "leave-alone",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "foreign-architecture",
-   "machine": "arm",
-   "needed": [
-    "libstdc++.so.6",
-    "libm.so.6",
-    "libgcc_s.so.1",
-    "libc.so.6"
-   ],
-   "path": "usr/lib/chatgpt/resources/app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/prebuilds/linux-arm/node.napi.armv6.node",
-   "runpath": null,
-   "segments": [
-    "0x70000001",
-    "DYNAMIC",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE"
-   ]
-  },
-  {
-   "action": "leave-alone",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "foreign-architecture",
-   "machine": "arm",
-   "needed": [
-    "libstdc++.so.6",
-    "libm.so.6",
-    "libgcc_s.so.1",
-    "libc.so.6"
-   ],
-   "path": "usr/lib/chatgpt/resources/app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/prebuilds/linux-arm/node.napi.armv7.node",
-   "runpath": null,
-   "segments": [
-    "0x70000001",
-    "DYNAMIC",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE"
-   ]
-  },
-  {
    "action": "patch-runpath",
    "etype": "DYN",
    "interp": null,
@@ -609,53 +361,6 @@
    "segments": [
     "DYNAMIC",
     "GNU_EH_FRAME",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE"
-   ]
-  },
-  {
-   "action": "leave-alone",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "foreign-architecture",
-   "machine": "x86_64",
-   "needed": [
-    "libstdc++.so.6",
-    "libm.so.6",
-    "libgcc_s.so.1",
-    "libpthread.so.0",
-    "libc.so.6"
-   ],
-   "path": "usr/lib/chatgpt/resources/app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/prebuilds/linux-x64/node.napi.glibc.node",
-   "runpath": null,
-   "segments": [
-    "DYNAMIC",
-    "GNU_EH_FRAME",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE"
-   ]
-  },
-  {
-   "action": "leave-alone",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "foreign-architecture",
-   "machine": "x86_64",
-   "needed": [
-    "libstdc++.so.6",
-    "libgcc_s.so.1",
-    "libc.musl-x86_64.so.1"
-   ],
-   "path": "usr/lib/chatgpt/resources/app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/prebuilds/linux-x64/node.napi.musl.node",
-   "runpath": null,
-   "segments": [
-    "DYNAMIC",
-    "GNU_EH_FRAME",
-    "GNU_PROPERTY",
     "GNU_RELRO",
     "GNU_STACK",
     "LOAD",
@@ -837,7 +542,7 @@
     "libc.so.6",
     "ld-linux-aarch64.so.1"
    ],
-   "path": "usr/lib/chatgpt/resources/cua_node/lib/node_modules/@img/sharp-libvips-linux-arm64/lib/libvips-cpp.so.8.18.6",
+   "path": "usr/lib/chatgpt/resources/cua_node/lib/node_modules/@img/sharp-libvips-linux-arm64/lib/libvips-cpp.so.8.18.7",
    "runpath": "$ORIGIN/",
    "segments": [
     "DYNAMIC",
@@ -856,7 +561,7 @@
    "kind": "host-glibc-library",
    "machine": "aarch64",
    "needed": [
-    "libvips-cpp.so.8.18.6",
+    "libvips-cpp.so.8.18.7",
     "libstdc++.so.6",
     "libm.so.6",
     "libgcc_s.so.1",
@@ -864,8 +569,8 @@
     "libc.so.6",
     "ld-linux-aarch64.so.1"
    ],
-   "path": "usr/lib/chatgpt/resources/cua_node/lib/node_modules/@img/sharp-linux-arm64/lib/sharp-linux-arm64-0.35.4.node",
-   "runpath": "$ORIGIN/../../sharp-libvips-linux-arm64/lib:$ORIGIN/../../../sharp-libvips-linux-arm64/1.3.3/lib:$ORIGIN/../../node_modules/@img/sharp-libvips-linux-arm64/lib:$ORIGIN/../../../node_modules/@img/sharp-libvips-linux-arm64/lib:$ORIGIN/../../../../../@img-sharp-libvips-linux-arm64-npm-1.3.3-bf2433b8d9/node_modules/@img/sharp-libvips-linux-arm64/lib",
+   "path": "usr/lib/chatgpt/resources/cua_node/lib/node_modules/@img/sharp-linux-arm64/lib/sharp-linux-arm64-0.35.5.node",
+   "runpath": "$ORIGIN/../../sharp-libvips-linux-arm64/lib:$ORIGIN/../../../sharp-libvips-linux-arm64/1.3.4/lib:$ORIGIN/../../node_modules/@img/sharp-libvips-linux-arm64/lib:$ORIGIN/../../../node_modules/@img/sharp-libvips-linux-arm64/lib:$ORIGIN/../../../../../@img-sharp-libvips-linux-arm64-npm-1.3.4-8cd948fdd3/node_modules/@img/sharp-libvips-linux-arm64/lib",
    "segments": [
     "DYNAMIC",
     "GNU_EH_FRAME",
@@ -901,30 +606,6 @@
     "NOTE",
     "PHDR",
     "TLS"
-   ]
-  },
-  {
-   "action": "patch-runpath",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "host-glibc-library",
-   "machine": "aarch64",
-   "needed": [
-    "libstdc++.so.6",
-    "libm.so.6",
-    "libgcc_s.so.1",
-    "libpthread.so.0",
-    "libc.so.6"
-   ],
-   "path": "usr/lib/chatgpt/resources/cua_node/lib/node_modules/@oai/cua/dist/lib/js/oai_js_browser/dist/skill/node_modules/classic-level/prebuilds/linux-arm64/classic-level.armv8.node",
-   "runpath": null,
-   "segments": [
-    "DYNAMIC",
-    "GNU_EH_FRAME",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE"
    ]
   },
   {
@@ -977,6 +658,31 @@
     "GNU_STACK",
     "LOAD",
     "NOTE"
+   ]
+  },
+  {
+   "action": "patch-runpath",
+   "etype": "DYN",
+   "interp": null,
+   "kind": "host-glibc-library",
+   "machine": "aarch64",
+   "needed": [
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libpthread.so.0",
+    "libc.so.6"
+   ],
+   "path": "usr/lib/chatgpt/resources/native/browser-use-peer-authorization.node",
+   "runpath": null,
+   "segments": [
+    "DYNAMIC",
+    "GNU_EH_FRAME",
+    "GNU_RELRO",
+    "GNU_STACK",
+    "LOAD",
+    "NOTE",
+    "PHDR"
    ]
   },
   {
@@ -1046,6 +752,60 @@
     "libpthread.so.0",
     "libc.so.6"
    ],
+   "path": "usr/lib/chatgpt/resources/native/shared-texture.node",
+   "runpath": null,
+   "segments": [
+    "DYNAMIC",
+    "GNU_EH_FRAME",
+    "GNU_RELRO",
+    "GNU_STACK",
+    "LOAD",
+    "NOTE",
+    "PHDR"
+   ]
+  },
+  {
+   "action": "patch-interpreter-and-runpath",
+   "etype": "EXEC",
+   "interp": "/lib/ld-linux-aarch64.so.1",
+   "kind": "host-glibc-program",
+   "machine": "aarch64",
+   "needed": [
+    "libdl.so.2",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libpthread.so.0",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "path": "usr/lib/chatgpt/resources/node",
+   "runpath": null,
+   "segments": [
+    "DYNAMIC",
+    "GNU_EH_FRAME",
+    "GNU_RELRO",
+    "GNU_STACK",
+    "INTERP",
+    "LOAD",
+    "NOTE",
+    "PHDR",
+    "TLS"
+   ]
+  },
+  {
+   "action": "patch-runpath",
+   "etype": "DYN",
+   "interp": null,
+   "kind": "host-glibc-library",
+   "machine": "aarch64",
+   "needed": [
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libpthread.so.0",
+    "libc.so.6"
+   ],
    "path": "usr/lib/chatgpt/resources/plugins/openai-bundled/plugins/browser/node_modules/classic-level/prebuilds/linux-arm64/classic-level.armv8.node",
    "runpath": null,
    "segments": [
@@ -1081,30 +841,6 @@
     "NOTE",
     "PHDR",
     "TLS"
-   ]
-  },
-  {
-   "action": "patch-runpath",
-   "etype": "DYN",
-   "interp": null,
-   "kind": "host-glibc-library",
-   "machine": "aarch64",
-   "needed": [
-    "libstdc++.so.6",
-    "libm.so.6",
-    "libgcc_s.so.1",
-    "libpthread.so.0",
-    "libc.so.6"
-   ],
-   "path": "usr/lib/chatgpt/resources/plugins/openai-bundled/plugins/chrome/node_modules/classic-level/prebuilds/linux-arm64/classic-level.armv8.node",
-   "runpath": null,
-   "segments": [
-    "DYNAMIC",
-    "GNU_EH_FRAME",
-    "GNU_RELRO",
-    "GNU_STACK",
-    "LOAD",
-    "NOTE"
    ]
   },
   {

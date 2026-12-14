@@ -231,6 +231,8 @@ Done:
   handlers are preserved.
 - A writable bundled-plugin resource cache is published under
   `$XDG_CACHE_HOME` (see below).
+- On x86_64 the launcher appends Tectonic from nixpkgs to `PATH` for LaTeX
+  compilation. The arm64 package still ships the upstream Tectonic executable.
 
 ### The ELF classifier
 
@@ -239,15 +241,15 @@ The payload mixes several unrelated kinds of ELF file in one tree. Running
 and would hide upstream changes. Instead every ELF file is classified from its
 own headers:
 
-| Class | Action | Count (x86_64) |
-| --- | --- | --- |
-| `host-glibc-program` | patch interpreter + RUNPATH | 7 |
-| `host-glibc-library` | patch RUNPATH | 19 |
-| `static` | leave byte-identical | 5 |
-| `musl-prebuild` | leave byte-identical | 5 |
-| `android-prebuild` | leave byte-identical | 6 |
-| `foreign-architecture` | leave byte-identical | 13 |
-| `optional-qt-shim` | leave byte-identical | 2 |
+| Class | Action |
+| --- | --- |
+| `host-glibc-program` | patch interpreter + RUNPATH |
+| `host-glibc-library` | patch RUNPATH |
+| `static` | leave byte-identical |
+| `musl-prebuild` | leave byte-identical |
+| `android-prebuild` | leave byte-identical |
+| `foreign-architecture` | leave byte-identical |
+| `optional-qt-shim` | leave byte-identical |
 
 The Qt shims are Chromium's optional KWallet integration. Linking them would
 drag **both** Qt 5 and Qt 6 into the closure to satisfy code that only loads
