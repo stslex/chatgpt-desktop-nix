@@ -1,0 +1,83 @@
+name: Update Codex CLI
+
+# Scheduled workflows run from main. All packaging and version pins live on
+# codex-cli, independently of the Desktop release and its updater.
+on:
+  schedule:
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/codex-cli.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codex-cli-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      revision: ${{ steps.checkout.outputs.commit }}
+      sources: ${{ steps.update.outputs.sources }}
+      changed: ${{ steps.update.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        id: checkout
+        with:
+          ref: codex-cli
+          persist-credentials: false
+      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+      - name: Check OpenAI's stable channel and verify new archives
+        id: update
+        run: |
+          nix run .#update
+          echo "sources=$(jq -c . sources.json)" >> "$GITHUB_OUTPUT"
+          if ! git diff --quiet -- sources.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true' || github.event_name != 'schedule'
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ needs.prepare.outputs.revision }}
+          persist-credentials: false
+      - uses: cachix/install-nix-action@526118121621777ccd86f79b04685a9319637641 # v31
+      - name: Build and run the native package checks
+        env:
+          SOURCES: ${{ needs.prepare.outputs.sources }}
+        run: |
+          jq . <<< "$SOURCES" > sources.json
+          nix flake check --no-write-lock-file -L
+
+  publish:
+    needs: [prepare, build]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ needs.prepare.outputs.revision }}
+      - name: Publish the tested pin to codex-cli
+        env:
+          SOURCES: ${{ needs.prepare.outputs.sources }}
+        run: |
+          jq . <<< "$SOURCES" > sources.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "codex: update to $(jq -r .version sources.json)" -- sources.json
+          git push origin HEAD:refs/heads/codex-cli
