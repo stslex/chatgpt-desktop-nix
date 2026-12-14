@@ -4,6 +4,8 @@
   stdenvNoCC,
   fetchurl,
   installShellFiles,
+  makeWrapper,
+  bubblewrap,
   jq,
   patchelf,
 }:
@@ -28,6 +30,7 @@ stdenvNoCC.mkDerivation {
 
   nativeBuildInputs = [
     installShellFiles
+    makeWrapper
     jq
     patchelf
   ];
@@ -41,7 +44,8 @@ stdenvNoCC.mkDerivation {
     tar -xzf "$src" -C "$root"
 
     # The CLI resolves its manifest, exec server and sandbox relative to itself.
-    ln -s ../libexec/codex/bin/codex "$out/bin/codex"
+    # app-server expects a system bwrap on PATH. Respect an existing bwrap.
+    makeWrapper "$root/bin/codex" "$out/bin/codex" --suffix PATH : "${bubblewrap}/bin"
     ln -s ../libexec/codex/bin/codex-code-mode-host "$out/bin/codex-code-mode-host"
 
     # The voice host uses glibc and looks up its bundled libraries via $ORIGIN.

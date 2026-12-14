@@ -25,6 +25,8 @@ a new pin. Existing locks continue to use their selected release.
 ## Packaging and updates
 
 The package installs the complete upstream archive under `libexec/codex`.
+The launcher appends bubblewrap from nixpkgs to the CLI's PATH so app-server
+can find it even when the user profile has no system bubblewrap.
 The voice helper gets a Nix glibc loader and a matching digest in its manifest.
 The arm64 ripgrep binary also needs a Nix loader and libgcc search path.
 
