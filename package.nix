@@ -8,6 +8,7 @@
   bubblewrap,
   jq,
   patchelf,
+  binutils,
 }:
 let
   sources = lib.importJSON ./sources.json;
@@ -33,6 +34,7 @@ stdenvNoCC.mkDerivation {
     makeWrapper
     jq
     patchelf
+    binutils
   ];
   dontUnpack = true;
   dontFixup = true;
@@ -57,9 +59,13 @@ stdenvNoCC.mkDerivation {
       "$voice/manifest.json" > "$voice/manifest.json.new"
     mv "$voice/manifest.json.new" "$voice/manifest.json"
     ${lib.optionalString stdenv.hostPlatform.isAarch64 ''
-      # Only the arm64 archive includes a dynamically linked ripgrep.
-      patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" \
-        --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}" "$root/codex-path/rg"
+      # Older arm64 archives bundle a glibc rg; newer ones bundle a static rg.
+      rg="$root/codex-path/rg"
+      rgHeaders=$(LC_ALL=C readelf -lW "$rg") || exit 1
+      if grep -Eq '^[[:space:]]*INTERP[[:space:]]' <<< "$rgHeaders"; then
+        patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" \
+          --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}" "$rg"
+      fi
     ''}
 
     export CODEX_HOME="$PWD/.codex"
