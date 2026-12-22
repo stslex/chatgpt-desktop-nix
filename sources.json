@@ -4,24 +4,24 @@
   "suite": "stable",
   "component": "main",
   "package": "chatgpt",
-  "version": "26.1212.42035",
+  "version": "26.1215.61830",
   "signingKeyFingerprint": "3BFA0E4AE8B8CC16A2D9BA684A3B4A566C4660E4",
   "architectures": {
     "amd64": {
       "debianArchitecture": "amd64",
-      "filename": "pool/main/c/chatgpt/chatgpt_26.1212.42035_amd64.deb",
-      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.42035_amd64.deb",
-      "size": 534551950,
-      "sha256": "fd244a5d0ca4da1b451b78ef310871e44960d15e5c05b4ba12a6adfc081c964f",
-      "hash": "sha256-/SRKXQyk2htFG3jvMQhx5Elg0V5cBbS6Eqat/Agclk8="
+      "filename": "pool/main/c/chatgpt/chatgpt_26.1215.61830_amd64.deb",
+      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.61830_amd64.deb",
+      "size": 538236458,
+      "sha256": "0edff850da88f41c8d493f2dd75d4db0c87f967cb7a2a2c52f1b575ff1ecfafc",
+      "hash": "sha256-Dt/4UNqI9ByNST8t111NsMh/lny3oqLFLxtXX/Hs+vw="
     },
     "arm64": {
       "debianArchitecture": "arm64",
-      "filename": "pool/main/c/chatgpt/chatgpt_26.1212.42035_arm64.deb",
-      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.42035_arm64.deb",
-      "size": 518177818,
-      "sha256": "8bc0ba9be59676b2393be3ab9261e293a1af63976dbaca3a4d00d9a930133ba1",
-      "hash": "sha256-i8C6m+WWdrI5O+OrkmHik6GvY5dtuso6TQDZqTATO6E="
+      "filename": "pool/main/c/chatgpt/chatgpt_26.1215.61830_arm64.deb",
+      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.61830_arm64.deb",
+      "size": 523793890,
+      "sha256": "3c188d1671d4f4624c256d310526eca1a595fcf5362082f455a4079794e9d13e",
+      "hash": "sha256-PBiNFnHU9GJMJW0xBSbsoaWV/PU2IIL0VaQHl5Tp0T4="
     }
   }
 }
